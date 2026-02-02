@@ -220,10 +220,13 @@ class Canvas:
             color=(1, 1, 1),
         )
 
-    def image(self):
+    def image(self, target_size=None):
         self.merge_layers()
         if self.base_layer is None:
             return None
+        if target_size is not None:
+            # target_size: (width, height) for cv2.resize
+            return cv2.resize(self.base_layer.data, target_size)
         return self.base_layer.data
 
     def save(self, filename):
@@ -232,8 +235,8 @@ class Canvas:
             cv2.imwrite(filename, img)
         return self
 
-    def show(self, title="test", wait_key=1, set_at_top=True):
-        img = self.image()
+    def show(self, title="test", wait_key=1, set_at_top=True, target_size=None):
+        img = self.image(target_size=target_size)
         if img is None:
             return self
 
