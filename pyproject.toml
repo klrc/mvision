@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mvision"
-version = "0.0.1"
+version = "0.0.2"
 description = "计算机视觉工具包"
 readme = "README.md"
 license = {text = "MIT"}
